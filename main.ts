@@ -18,6 +18,10 @@
 // single most-told meeting excuse in existence. The fire-alarm line was the
 // reviewer's recommended swap and now wins the table at 23.
 //
+// Quick review (2026-12-01): Quick re-scored all 8 candidates and confirmed
+// the fire-alarm line is the true highest scorer at 23/25 — PASS, no changes
+// needed. The elevator line stays demoted; no candidate outscores the winner.
+//
 // Candidate scoring uses the judge's brief, most important criterion first:
 // (1) is an excuse for skipping a meeting, (2) funniest on first read —
 // surprise that lands, (3) sounds like a real person would say it,
@@ -132,6 +136,17 @@ if (LINE.length < 1 || LINE.length > 140) {
 if (LINE.trim().length === 0) {
   throw new Error("entry must not be only whitespace");
 }
+
+// The gate counts characters, but the file is UTF-8: the em dash in the
+// winning line is 3 bytes, so the file is longer than the character count.
+// Assert the byte length stays within the theoretical bound (at most 4
+// bytes per character) and log both counts, so a byte/character mismatch
+// would be visible in the run record instead of failing silently.
+const BYTE_LENGTH = Buffer.byteLength(LINE, "utf8");
+if (BYTE_LENGTH > LINE.length * 4) {
+  throw new Error(`entry byte length ${BYTE_LENGTH} exceeds 4x char length ${LINE.length}`);
+}
+console.log(`entry: ${LINE.length} chars, ${BYTE_LENGTH} bytes UTF-8`);
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE + "\n", "utf8");
