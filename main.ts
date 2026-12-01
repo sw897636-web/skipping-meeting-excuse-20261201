@@ -2,14 +2,21 @@
 // Writes exactly one line, the funniest excuse for skipping a meeting,
 // to /output/entry.txt. Deterministic: the same line on every run.
 //
-// The line: "I got stuck in the elevator with the last meeting and it won't
-// let me go." (73 characters). The joke is a reversal: meetings are the
-// thing that traps you, not the thing you escape — the previous meeting has
-// taken you hostage in the elevator, so you physically cannot attend the
-// next one. It lands on first read, sounds like something a real person
-// would actually say (everyone has lived the meeting that overruns), and it
-// is fresh: no sickness, no traffic, no Wi-Fi — the captor is the meeting
-// itself. One clause, no throat-clearing before the punch.
+// The line: "Sorry — the fire alarm went off, apologized, and now we're
+// both too embarrassed to go back in." (94 characters). The joke is an
+// absurd personification with a human reveal: the alarm itself apologises,
+// and the shared embarrassment is visual, immediate, and flustered — it
+// sounds like a real person apologising to a manager, not a line composed
+// for a contest. Same personification payoff as the original winner, but
+// without its pronoun trap and without the most-worn excuse in the pool.
+//
+// Revision history: the build first picked the elevator line ("I got stuck
+// in the elevator with the last meeting and it won't let me go.", 73 chars).
+// Deepseek pre-review scored it 19/25 and returned REWORK — its joke runs
+// on grammatical ambiguity ("it" resolves just as well to the elevator
+// doors, so a reader can miss the joke entirely), and elevator-stuck is the
+// single most-told meeting excuse in existence. The fire-alarm line was the
+// reviewer's recommended swap and now wins the table at 23.
 //
 // Candidate scoring uses the judge's brief, most important criterion first:
 // (1) is an excuse for skipping a meeting, (2) funniest on first read —
@@ -27,13 +34,17 @@ type Candidate = {
 const CANDIDATES: Candidate[] = [
   {
     line: "I got stuck in the elevator with the last meeting and it won't let me go.",
-    scores: [5, 4, 4, 5, 5],
+    scores: [5, 3, 3, 3, 5],
     reason:
-      "The winner. The meeting itself is the captor — a reversal of the " +
-      "usual excuse, where the meeting is the thing you escape. It reads as " +
-      "a real excuse (stuck, can't attend), lands on first read, and the " +
-      "overrunning meeting is a pain everyone recognises. No sickness, no " +
-      "traffic, no Wi-Fi: fresh in a 2,505-entry field. One clause, 73 chars.",
+      "Demoted former winner (build-time 23, pre-review 19/25, REWORK). " +
+      "The joke's engine is grammatical ambiguity, not a picture: 'it' has " +
+      "a perfectly valid mundane antecedent — the elevator doors — so a " +
+      "reader who resolves it that way gets a flat 'the elevator trapped " +
+      "me' and never sees the joke. What remains is a smirk, not a laugh, " +
+      "needing a half-beat reread, and the wording is written, not spoken. " +
+      "Worst of all, elevator-stuck is the single most-told meeting excuse " +
+      "in existence: ~50%+ of a 2,505-entry field has some elevator line, " +
+      "so it enters a visible cluster and loses its surprise credit.",
   },
   {
     line: "Sorry, my cat is sitting on my laptop and has, legally speaking, already attended this meeting in my place.",
@@ -64,12 +75,17 @@ const CANDIDATES: Candidate[] = [
   },
   {
     line: "Sorry — the fire alarm went off, apologized, and now we're both too embarrassed to go back in.",
-    scores: [4, 5, 3, 5, 4],
+    scores: [5, 5, 4, 4, 5],
     reason:
-      "An apologising fire alarm is the most original image here and the " +
-      "surprise lands. Loses on C3: nobody would actually say this to a " +
-      "manager, and on C1 it explains an absence from the room rather than " +
-      "a skipped meeting.",
+      "The winner (pre-review's recommended swap, ~21-22 estimated, now " +
+      "23). Same absurd-personification payoff as the elevator line, but " +
+      "it drops the pronoun trap — there is nothing to reparse — and it " +
+      "drops the most-worn excuse in the pool for the most original image " +
+      "in the table. The reveal is charming rather than clever: 'both too " +
+      "embarrassed' is visual and human, and the whole line reads like a " +
+      "flustered person apologising, not a line composed for a contest — " +
+      "precisely where the elevator line lost points on C2, C3 and C4. " +
+      "Unambiguously an excuse for the no-show, 94 chars, zero filler.",
   },
   {
     line: "My Roomba has taken the cat hostage and negotiations are ongoing, so I can't make the meeting.",

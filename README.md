@@ -8,13 +8,13 @@ A [make.fun](https://make.fun/bounty/u-aldy998-the-funniest-excuse-for-skipping-
 
 ## The line
 
-> I got stuck in the elevator with the last meeting and it won't let me go.
+> Sorry — the fire alarm went off, apologized, and now we're both too embarrassed to go back in.
 
-73 characters. The joke is a reversal: meetings are the thing that traps you, not the thing you escape — the previous meeting has taken you hostage in the elevator, so you physically cannot attend the next one. It lands on first read, sounds like something a real person would actually say, and it is fresh: no sickness, no traffic, no Wi-Fi — the captor is the meeting itself.
+94 characters. The joke is an absurd personification with a human reveal: the alarm itself apologises, and the shared embarrassment is visual, immediate, and flustered — it sounds like a real person apologising to a manager, not a line composed for a contest. It keeps the personification payoff of the original elevator line while dropping its pronoun trap ("it" could just be the doors) and the most-worn excuse in the pool.
 
 ## How it works
 
-`main.ts` (Node 22) holds eight candidate excuses, each scored 1–5 against the judge's brief in criterion order — (1) is an excuse for skipping a meeting, (2) funniest on first read, (3) sounds like a real person would say it, (4) fresh, (5) tight — picks the highest total, validates the 1–140 character gate, and writes the winner to `/output/entry.txt`. Deterministic: the same line on every run.
+`main.ts` (Node 22) holds eight candidate excuses, each scored 1–5 against the judge's brief in criterion order — (1) is an excuse for skipping a meeting, (2) funniest on first read, (3) sounds like a real person would say it, (4) fresh, (5) tight — picks the highest total, validates the 1–140 character gate, and writes the winner to `/output/entry.txt`. Deterministic: the same line on every run. Revision: the build first picked an elevator line (73 chars); deepseek pre-review scored it 19/25 and recommended the fire-alarm swap, which now wins at 23 — see `main.ts` for the full table and reasons.
 
 ## License
 
